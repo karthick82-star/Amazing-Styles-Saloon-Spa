@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard &amp; POS — Amazing Styles Salon &amp; Spa</title>
+
+  <!-- Typography matching existing public website -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" class="mobile-backdrop" hidden></div>
+
+    <!-- Collapsible Luxury Sidebar -->
+    <aside class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <div id="sidebar-logo" class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span id="sidebar-brand-name" class="brand-name">Amazing Styles</span>
+          <span class="brand-sub">Admin Console</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-title">Overview</span>
+        <button type="button" class="nav-item is-active" data-view="dashboard">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <span class="sidebar-section-title">Operations</span>
+        <button type="button" class="nav-item" data-view="bookings">
+          <span class="material-symbols-outlined">calendar_month</span>
+          <span class="nav-label">Bookings</span>
+        </button>
+        <button type="button" class="nav-item" data-view="history">
+          <span class="material-symbols-outlined">history</span>
+          <span class="nav-label">Booking History</span>
+        </button>
+        <button type="button" class="nav-item" data-view="services">
+          <span class="material-symbols-outlined">content_cut</span>
+          <span class="nav-label">Services</span>
+        </button>
+        <button type="button" class="nav-item" data-view="discounts">
+          <span class="material-symbols-outlined">sell</span>
+          <span class="nav-label">Discounts</span>
+        </button>
+        <button type="button" class="nav-item" data-view="pos">
+          <span class="material-symbols-outlined">point_of_sale</span>
+          <span class="nav-label">POS Billing</span>
+        </button>
+
+        <span class="sidebar-section-title">Insights</span>
+        <button type="button" class="nav-item" data-view="customers">
+          <span class="material-symbols-outlined">group</span>
+          <span class="nav-label">Customers</span>
+        </button>
+        <button type="button" class="nav-item" data-view="reports">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span class="nav-label">Reports</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <span class="material-symbols-outlined">settings</span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-profile">
+          <div id="admin-avatar" class="avatar-circle">SM</div>
+          <div class="sidebar-profile-text">
+            <span id="admin-name-display" class="sidebar-profile-name">Salon Manager</span>
+            <span id="admin-role-display" class="sidebar-profile-role">Administrator</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="logout-btn">
+          <span class="material-symbols-outlined" style="font-size:18px">logout</span>
+          <span class="nav-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Pastel Pink Top Bar (#FFE0E7) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle sidebar">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 id="topbar-title" class="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span id="topbar-date" class="topbar-date"></span>
+          <a href="code.html" class="btn btn-outline btn-sm">
+            <span class="material-symbols-outlined" style="font-size:16px">open_in_new</span>
+            <span>View Website</span>
+          </a>
+          <button type="button" class="btn btn-primary btn-sm" data-goto="pos">
+            <span class="material-symbols-outlined" style="font-size:16px">add</span>
+            <span>New Bill</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ==============================================================
+             1. DASHBOARD OVERVIEW
+             ============================================================== -->
+        <section id="view-dashboard" class="view-panel is-active">
+          <div id="dashboard-stats" class="stats-grid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Revenue Overview</h2>
+                  <p class="card-subtitle">Daily sales across recent invoices</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="reports">Full Report</button>
+              </div>
+              <div class="chart-box"><canvas id="chart-revenue"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Booking Status Overview</h2>
+                  <p class="card-subtitle">Live distribution across all bookings</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="chart-status"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Weekly Bookings</h2>
+                  <p class="card-subtitle">Appointments volume over the last 7 days</p>
+                </div>
+              </div>
+              <div class="chart-box-sm"><canvas id="chart-weekly"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Popular Services</h2>
+                  <p class="card-subtitle">Most booked &amp; billed salon services</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="services">Manage</button>
+              </div>
+              <div id="popular-services-list"></div>
+            </div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Today's Appointment Schedule</h2>
+                  <p class="card-subtitle">Active bookings scheduled for today</p>
+                </div>
+                <button type="button" class="btn btn-pink btn-sm" data-goto="bookings">All Bookings</button>
+              </div>
+              <div id="today-schedule-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Activities</h2>
+                  <p class="card-subtitle">Latest dashboard &amp; billing events</p>
+                </div>
+              </div>
+              <div id="recent-activities-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Bookings</h2>
+                <p class="card-subtitle">Latest 5 salon appointments</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-goto="bookings">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Date &amp; Time</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-bookings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             2. BOOKING MANAGEMENT
+             ============================================================== -->
+        <section id="view-bookings" class="view-panel">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="search-wrap">
+                  <span class="material-symbols-outlined">search</span>
+                  <input id="bk-search" type="search" class="input input-search" placeholder="Search ID, name or phone...">
+                </div>
+                <input id="bk-date" type="date" class="input" aria-label="Filter by date">
+                <select id="bk-status" class="select" aria-label="Filter by status">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <select id="bk-service" class="select" aria-label="Filter by service">
+                  <option value="all">All Services</option>
+                </select>
+                <button type="button" id="bk-clear" class="btn btn-outline btn-sm">Clear</button>
+              </div>
+              <button type="button" id="add-booking-btn" class="btn btn-primary">
+                <span class="material-symbols-outlined" style="font-size:18px">add</span>
+                <span>New Booking</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Appointment</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             3. BOOKING HISTORY
+             ============================================================== -->
+        <section id="view-history" class="view-panel">
+          <div id="history-summary-stats" class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"></div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="search-wrap">
+                  <span class="material-symbols-outlined">search</span>
+                  <input id="hist-search" type="search" class="input input-search" placeholder="Search Booking ID or customer...">
+                </div>
+                <input id="hist-date" type="date" class="input" aria-label="Filter history by date">
+                <select id="hist-status" class="select" aria-label="Filter history status">
+                  <option value="all">All Records</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <button type="button" id="hist-clear" class="btn btn-outline btn-sm">Reset</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Appointment Date</th>
+                    <th>Booked On</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             4. SERVICE MANAGEMENT
+             ============================================================== -->
+        <section id="view-services" class="view-panel">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-wrap">
+                <span class="material-symbols-outlined">search</span>
+                <input id="srv-search" type="search" class="input input-search" placeholder="Search services...">
+              </div>
+              <select id="srv-category-filter" class="select" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+              <select id="srv-status-filter" class="select" aria-label="Filter by availability">
+                <option value="all">All Status</option>
+                <option value="active">Active Only</option>
+                <option value="inactive">Inactive Only</option>
+              </select>
+            </div>
+            <button type="button" id="add-service-btn" class="btn btn-primary">
+              <span class="material-symbols-outlined" style="font-size:18px">add</span>
+              <span>Add Service</span>
+            </button>
+          </div>
+          <div id="services-grid" class="services-grid"></div>
+        </section>
+
+        <!-- ==============================================================
+             5. DISCOUNT MANAGEMENT
+             ============================================================== -->
+        <section id="view-discounts" class="view-panel">
+          <div class="toolbar">
+            <div>
+              <h2 class="card-title">Manage Promotional Offers</h2>
+              <p class="card-subtitle">Active discounts automatically reflect in Services and POS Billing.</p>
+            </div>
+            <button type="button" id="add-discount-btn" class="btn btn-primary">
+              <span class="material-symbols-outlined" style="font-size:18px">add</span>
+              <span>Create Discount</span>
+            </button>
+          </div>
+
+          <div class="card" style="margin-bottom:22px">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Active Discounts</h3>
+                <p class="card-subtitle">Currently valid and enabled offers</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Discount Name</th>
+                    <th>Assigned Service</th>
+                    <th>Offer</th>
+                    <th>Original → Final</th>
+                    <th>Validity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="active-discounts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Expired &amp; Inactive Discounts</h3>
+                <p class="card-subtitle">Past or paused promotions</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Discount Name</th>
+                    <th>Assigned Service</th>
+                    <th>Offer</th>
+                    <th>Original → Final</th>
+                    <th>Validity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inactive-discounts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             6. POS BILLING SYSTEM
+             ============================================================== -->
+        <section id="view-pos" class="view-panel">
+          <div class="pos-layout">
+            <!-- Left: Services Selection -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Select Services</h2>
+                  <p class="card-subtitle">Click any active service to add to the current bill</p>
+                </div>
+                <div class="search-wrap">
+                  <span class="material-symbols-outlined">search</span>
+                  <input id="pos-search" type="search" class="input input-search" placeholder="Search service...">
+                </div>
+              </div>
+              <div id="pos-services-grid" class="pos-services-grid"></div>
+            </div>
+
+            <!-- Right: Current Bill Summary -->
+            <div class="card pos-cart">
+              <div class="card-header" style="margin-bottom:12px">
+                <div>
+                  <h2 class="card-title">Current Bill</h2>
+                  <p id="pos-invoice-preview" class="mono" style="color:var(--accent-deep);margin:3px 0 0"></p>
+                </div>
+                <button type="button" id="pos-clear-cart" class="btn btn-outline btn-sm">Clear</button>
+              </div>
+
+              <div class="form-grid" style="margin-bottom:14px">
+                <div class="form-field full">
+                  <label class="form-label" for="pos-booking-select">Load Existing Booking (Optional)</label>
+                  <select id="pos-booking-select" class="select">
+                    <option value="">— Walk-in Customer —</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="pos-customer-name">Customer Name</label>
+                  <input id="pos-customer-name" type="text" class="input" placeholder="Walk-in Guest">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="pos-customer-phone">Phone Number</label>
+                  <input id="pos-customer-phone" type="tel" class="input" placeholder="98XXX XXXXX">
+                </div>
+              </div>
+
+              <div id="pos-cart-items" style="max-height:240px;overflow-y:auto;margin-bottom:14px"></div>
+
+              <div class="form-grid" style="margin-bottom:14px">
+                <div class="form-field">
+                  <label class="form-label" for="pos-extra-discount">Extra Bill Discount (₹)</label>
+                  <input id="pos-extra-discount" type="number" min="0" value="0" class="input">
+                </div>
+                <div class="form-field">
+                  <label class="form-label">Payment Method</label>
+                  <div class="pay-methods" role="radiogroup" aria-label="Payment method">
+                    <button type="button" class="pay-btn is-active" data-pay="Cash">Cash</button>
+                    <button type="button" class="pay-btn" data-pay="UPI">UPI</button>
+                    <button type="button" class="pay-btn" data-pay="Card">Card</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-white" style="padding:16px;margin-bottom:16px">
+                <div class="summary-row"><span>Subtotal</span><span id="pos-subtotal" class="mono">₹0</span></div>
+                <div class="summary-row"><span>Service Discounts</span><span id="pos-svc-discount" class="mono" style="color:#166534">-₹0</span></div>
+                <div class="summary-row"><span>Extra Bill Discount</span><span id="pos-extra-discount-disp" class="mono" style="color:#166534">-₹0</span></div>
+                <div class="summary-row summary-total"><span>Grand Total</span><span id="pos-grand-total" class="mono">₹0</span></div>
+              </div>
+
+              <button type="button" id="pos-generate-btn" class="btn btn-primary" style="width:100%;padding:13px">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span>Generate Bill &amp; Invoice</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Generated Invoices -->
+          <div class="card" style="margin-top:24px">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Generated Invoices</h2>
+                <p class="card-subtitle">Click any invoice to preview or reprint</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice No</th>
+                    <th>Date &amp; Time</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Payment</th>
+                    <th>Grand Total</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="pos-invoices-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             7. CUSTOMER MANAGEMENT
+             ============================================================== -->
+        <section id="view-customers" class="view-panel">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="search-wrap">
+                  <span class="material-symbols-outlined">search</span>
+                  <input id="cus-search" type="search" class="input input-search" placeholder="Search name, phone or email...">
+                </div>
+                <select id="cus-sort" class="select" aria-label="Sort customers">
+                  <option value="recent">Sort: Recent Visit</option>
+                  <option value="spend">Sort: Highest Spending</option>
+                  <option value="bookings">Sort: Most Bookings</option>
+                  <option value="name">Sort: Name A–Z</option>
+                </select>
+              </div>
+              <button type="button" id="add-customer-btn" class="btn btn-primary">
+                <span class="material-symbols-outlined" style="font-size:18px">person_add</span>
+                <span>Add Customer</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Total Bookings</th>
+                    <th>Total Spending</th>
+                    <th>Last Visit</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             8. REVENUE & REPORTS
+             ============================================================== -->
+        <section id="view-reports" class="view-panel">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="form-label" for="rep-range" style="margin:0">Date Range</label>
+              <select id="rep-range" class="select">
+                <option value="all">All Time</option>
+                <option value="30">Last 30 Days</option>
+                <option value="7">Last 7 Days</option>
+                <option value="1">Today</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="reports-stats" class="stats-grid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Sales Trend</h2>
+                  <p class="card-subtitle">Revenue collected from generated invoices</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="chart-rep-sales"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Payment Method Breakdown</h2>
+                  <p class="card-subtitle">Cash vs UPI vs Card revenue share</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="chart-rep-payments"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Best-Performing Services</h2>
+                <p class="card-subtitle">Ranked by revenue &amp; total units billed</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Service Name</th>
+                    <th>Units Billed</th>
+                    <th>Total Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="rep-services-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             9. ADMIN SETTINGS
+             ============================================================== -->
+        <section id="view-settings" class="view-panel">
+          <form id="settings-form" class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Salon &amp; Invoice Settings</h2>
+                <p class="card-subtitle">Changes immediately update your Admin UI, Invoices, and POS header</p>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <span class="material-symbols-outlined" style="font-size:17px">save</span>
+                <span>Save Settings</span>
+              </button>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="set-name">Barbershop / Salon Name</label>
+                <input id="set-name" type="text" class="input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-phone">Contact Number</label>
+                <input id="set-phone" type="tel" class="input" required>
+              </div>
+              <div class="form-field full">
+                <label class="form-label" for="set-address">Address</label>
+                <input id="set-address" type="text" class="input" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-email">Email</label>
+                <input id="set-email" type="email" class="input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-hours">Opening Hours</label>
+                <input id="set-hours" type="text" class="input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-prefix">Invoice Prefix</label>
+                <input id="set-prefix" type="text" class="input" maxlength="8">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-currency">Currency Symbol</label>
+                <input id="set-currency" type="text" class="input" maxlength="3">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-admin-name">Admin Profile Name</label>
+                <input id="set-admin-name" type="text" class="input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-admin-role">Admin Role</label>
+                <input id="set-admin-role" type="text" class="input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-logo-file">Custom Logo Upload (Optional)</label>
+                <input id="set-logo-file" type="file" accept="image/*" class="input">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="set-invoice-footer">Invoice Footer Note</label>
+                <input id="set-invoice-footer" type="text" class="input">
+              </div>
+            </div>
+          </form>
+
+          <div class="card" style="margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+            <div>
+              <h3 class="card-title">Demo Data &amp; Storage</h3>
+              <p class="card-subtitle">All data is stored locally in your browser's localStorage. Reset anytime to restore initial sample data.</p>
+            </div>
+            <button type="button" id="reset-demo-btn" class="btn btn-danger">
+              <span class="material-symbols-outlined" style="font-size:17px">restart_alt</span>
+              <span>Reset Demo Data</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODALS
+       ================================================================== -->
+  <!-- Service Modal -->
+  <div id="modal-service" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-service-title">Add Service</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-service" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="service-form">
+        <div class="modal-body">
+          <input type="hidden" id="srv-id">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="srv-name">Service Name</label>
+              <input id="srv-name" type="text" class="input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-category">Category</label>
+              <select id="srv-category" class="select">
+                <option value="Haircut & Styling">Haircut &amp; Styling</option>
+                <option value="Hair Colouring">Hair Colouring</option>
+                <option value="Beard Grooming">Beard Grooming</option>
+                <option value="Facial Treatments">Facial Treatments</option>
+                <option value="Hair Spa">Hair Spa</option>
+                <option value="Manicure & Pedicure">Manicure &amp; Pedicure</option>
+                <option value="Bridal Makeup">Bridal Makeup</option>
+                <option value="Kids Haircut">Kids Haircut</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-price">Price (₹)</label>
+              <input id="srv-price" type="number" min="0" class="input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-duration">Duration (mins)</label>
+              <input id="srv-duration" type="number" min="5" step="5" value="30" class="input" required>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="srv-desc">Description</label>
+              <textarea id="srv-desc" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-img-preset">Image Preset</label>
+              <select id="srv-img-preset" class="select">
+                <option value="images/image_3.png">Haircut Session</option>
+                <option value="images/image_4.png">Skin Fade</option>
+                <option value="images/image_5.png">Beard Grooming</option>
+                <option value="images/image_6.png">Blow-Dry &amp; Styling</option>
+                <option value="images/image_7.png">Hair Wash &amp; Colour</option>
+                <option value="images/image_8.png">Bridal / Combo</option>
+                <option value="images/image_9.png">Kids Haircut</option>
+                <option value="images/image_10.png">Spa &amp; Massage</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="srv-img-file">Or Upload Image</label>
+              <input id="srv-img-file" type="file" accept="image/*" class="input">
+            </div>
+            <div class="form-field">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:500">
+                <input id="srv-active" type="checkbox" checked> Active &amp; available in POS
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-service">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Discount Modal -->
+  <div id="modal-discount" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-discount-title">Create Discount</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-discount" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="discount-form">
+        <div class="modal-body">
+          <input type="hidden" id="dsc-id">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label class="form-label" for="dsc-name">Discount Name</label>
+              <input id="dsc-name" type="text" class="input" required placeholder="e.g. Weekend Haircut Offer">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="dsc-type">Discount Type</label>
+              <select id="dsc-type" class="select">
+                <option value="percent">Percentage (%)</option>
+                <option value="fixed">Fixed Amount (₹)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="dsc-value">Discount Value</label>
+              <input id="dsc-value" type="number" min="1" class="input" required>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="dsc-service">Assign to Service</label>
+              <select id="dsc-service" class="select"></select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="dsc-start">Start Date</label>
+              <input id="dsc-start" type="date" class="input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="dsc-expiry">Expiry Date</label>
+              <input id="dsc-expiry" type="date" class="input" required>
+            </div>
+            <div class="form-field full">
+              <div id="dsc-live-preview" class="card-white" style="padding:12px 16px;font-size:13px;color:var(--muted)"></div>
+            </div>
+            <div class="form-field">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:500">
+                <input id="dsc-active" type="checkbox" checked> Activate immediately
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-discount">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Discount</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="modal-booking" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>New Booking</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-booking" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="booking-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="nb-name">Customer Name</label>
+              <input id="nb-name" type="text" class="input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nb-phone">Phone Number</label>
+              <input id="nb-phone" type="tel" class="input" required>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="nb-service">Service</label>
+              <select id="nb-service" class="select" required></select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nb-date">Appointment Date</label>
+              <input id="nb-date" type="date" class="input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nb-time">Appointment Time</label>
+              <input id="nb-time" type="text" class="input" placeholder="11:30 AM" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="nb-status">Status</label>
+              <select id="nb-status" class="select">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-booking">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Modal -->
+  <div id="modal-customer" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-customer-title">Add Customer</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-customer" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="customer-form">
+        <div class="modal-body">
+          <input type="hidden" id="cus-id">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label class="form-label" for="cus-name">Customer Name</label>
+              <input id="cus-name" type="text" class="input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cus-phone">Phone Number</label>
+              <input id="cus-phone" type="tel" class="input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cus-email">Email</label>
+              <input id="cus-email" type="email" class="input">
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-customer">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Details Modal (Booking / Customer History) -->
+  <div id="modal-details" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-details-title">Details</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-details" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="modal-details-body" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-details">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Preview & Print Modal -->
+  <div id="modal-invoice" class="modal-backdrop" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-head no-print">
+        <h3>Invoice Preview</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-invoice" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="modal-body">
+        <div id="invoice-print-zone" class="invoice-sheet"></div>
+      </div>
+      <div class="modal-foot no-print">
+        <button type="button" class="btn btn-outline" data-close-modal="modal-invoice">Close</button>
+        <button type="button" id="print-invoice-btn" class="btn btn-primary">
+          <span class="material-symbols-outlined" style="font-size:17px">print</span>
+          <span>Print Invoice</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" style="font-size:18px;color:var(--pink)">check_circle</span>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <!-- Chart.js for interactive revenue & booking analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="admin-store.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

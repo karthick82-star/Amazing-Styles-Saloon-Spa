@@ -1,0 +1,10 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Unused empty placeholder files
+firebase-config.js
+firestore.rules
+storage.rules
